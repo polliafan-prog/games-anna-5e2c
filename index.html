@@ -69,6 +69,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
 .badge{background:var(--card);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .badge.gift{background:var(--gift);color:#fff}
+.badge.new{background:#7A4FD6;color:#fff}
 .card-body{padding-inline:6px}
 .card-body h3{font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
 .card-body .sub{font-size:13px;color:var(--ink-soft);margin-top:4px}
@@ -123,7 +124,7 @@ footer .act{width:auto;padding-inline:22px}
       <p>Здесь собраны все игры из вашего заказа: онлайн-игры по ссылкам и игры в PowerPoint файлами.</p>
     </div>
     <div class="hero-side">
-      <div class="blob"><span id="cnt">17</span> игр<small>3 в подарок</small></div>
+      <div class="blob"><span id="cnt">20</span> игр</div>
       <div class="facts">
         <span class="fact" id="cntOnline">8 ссылок</span>
         <span class="fact" id="cntFiles">9 файлов</span>
@@ -135,7 +136,7 @@ footer .act{width:auto;padding-inline:22px}
   <div class="content">
     <div class="deadline">
       <div class="clock">⏳</div>
-      <p>Эта страница открыта <b>до <span id="until">17 декабря</span></b>, успейте скачать файлы и сохранить ссылки на онлайн-игры. Сами игры остаются у вас навсегда: <b>доступ к ним бессрочный</b>.</p>
+      <p>Эта страница открыта <b>до <span id="until">28 декабря</span></b>, успейте скачать файлы и сохранить ссылки на онлайн-игры. Сами игры остаются у вас навсегда: <b>доступ к ним бессрочный</b>.</p>
       <div class="days"><span id="left">30</span><small id="leftWord">дней</small></div>
     </div>
 
@@ -169,19 +170,22 @@ footer .act{width:auto;padding-inline:22px}
 
 <script>
 /* ====== НАСТРОЙКИ ====== */
-const UNTIL = '2026-12-17T23:59:59+07:00';   // до какого момента доступны ссылки
+const UNTIL = '2026-12-28T23:59:59+07:00';   // до какого момента доступны ссылки
 const ALL_FILES_FOLDER = '';                    // ссылка на папку со всеми файлами (необязательно)
 
 /* Ссылки на игры: вписать в link: '' */
 const ONLINE = [
+  {t:'Тишкины именины',         s:'Звук Ш во фразах и связной речи', img:'tishka', isnew:true, link:'https://polliafan-prog.github.io/tishkini-iminini/'},
+  {t:'Ночная планета слов',     s:'Слоговая структура, 4–6 тип',  img:'nochplaneta', isnew:true, link:'https://polliafan-prog.github.io/planeta-slov-4-6/'},
+  {t:'Платон в замке',          s:'Звук Л: лексика и грамматика', img:'platon', isnew:true, link:'https://polliafan-prog.github.io/platon-v-zamke/'},
   {t:'Планета слов',            s:'Слоговая структура слова, 1–3 тип', img:'planet', gift:true, link:'https://polliafan-prog.github.io/planeta-slov-1-2-3-sss/'},
   {t:'Грибная пещера',          s:'Автоматизация Р в словах',    img:'cave',   link:'https://polliafan-prog.github.io/r-v-slovah-gribnaya-pehera/'},
-  {t:'Мишка и северное сияние', s:'Автоматизация Ш в словах',    img:'snow',   gift:true, link:'https://polliafan-prog.github.io/mishka-na-severe-sh/'},
+  {t:'Мишка и северное сияние', s:'Автоматизация Ш в словах',    img:'snow', gift:true,   link:'https://polliafan-prog.github.io/mishka-na-severe-sh/'},
   {t:'Лагерь на Лесном озере',  s:'Автоматизация Л в связной речи', img:'lake', link:'https://polliafan-prog.github.io/L-svyaznaya-na-ozere/'},
   {t:'Ферма: беги и собирай',   s:'Артикуляционная гимнастика',  img:'farm',   link:'https://polliafan-prog.github.io/ag-ferma-gonki/'},
   {t:'Лабиринт с Пегасом',      s:'Артикуляционная гимнастика',  img:'pegas',  link:'https://polliafan-prog.github.io/labirint-pegas-ag/'},
   {t:'Гонки по трассе',         s:'Артикуляционная гимнастика',  img:'race',   link:'https://polliafan-prog.github.io/labirint-gonki/'},
-  {t:'Фея и капли дождя',       s:'Артикуляционная гимнастика',  img:'feya',   gift:true, link:'https://view.genially.com/67ff8f2de8ab476136ea1cdd'},
+  {t:'Фея и капли дождя',       s:'Артикуляционная гимнастика',  img:'feya', gift:true,   link:'https://view.genially.com/67ff8f2de8ab476136ea1cdd'},
 ];
 const FILES = [
   {t:'Диагностика с Йодой', s:'Комплексное обследование речи', img:'diag',      tg:true},
@@ -196,7 +200,7 @@ const FILES = [
 ];
 
 /* ====== дальше трогать не нужно ====== */
-const IMG = {"planet": "planet-play", "cave": "cave-play", "snow": "snow-cover", "lake": "lake-koster", "farm": "farm-play", "pegas": "pegas-play", "race": "race-play", "feya": "logos-feya-1", "memo": "logos-memo-1", "diag": "logos-diagnostika-map", "predlogi": "logos-predlogi-poster", "sad": "logos-sad-poster", "koncert": "logos-koncert-poster", "snegovik": "logos-snegovik-poster", "yeti": "yeti-2", "more": "logos-more-poster", "peshchera": "logos-peshchera-poster"};
+const IMG = {"tishka": "tishka-1", "nochplaneta": "noch-planeta-1", "platon": "platon-1", "planet": "planet-play", "cave": "cave-play", "snow": "snow-cover", "lake": "lake-koster", "farm": "farm-play", "pegas": "pegas-play", "race": "race-play", "feya": "logos-feya-1", "memo": "logos-memo-1", "diag": "logos-diagnostika-map", "predlogi": "logos-predlogi-poster", "sad": "logos-sad-poster", "koncert": "logos-koncert-poster", "snegovik": "logos-snegovik-poster", "yeti": "yeti-2", "more": "logos-more-poster", "peshchera": "logos-peshchera-poster"};
 function pl(n,a,b,c){const x=n%10,y=n%100;if(x===1&&y!==11)return a;if(x>=2&&x<=4&&(y<12||y>14))return b;return c}
 function card(g, isFile){
   let btn;
@@ -211,7 +215,7 @@ function card(g, isFile){
   }
   return `<article class="card">
     <div class="cover"><img src="https://polliafan-prog.github.io/games/${IMG[g.img]}.webp" alt="${g.t}" loading="lazy">
-      <div class="badges"><span class="badge">${isFile?'📎 Файл':'🔗 Ссылка'}</span>${g.gift?'<span class="badge gift">🎁 Подарок</span>':''}</div>
+      <div class="badges"><span class="badge">${isFile?'📎 Файл':'🔗 Ссылка'}</span>${g.gift?'<span class="badge gift">🎁 Подарок</span>':''}${g.isnew?'<span class="badge new">✨ Новинка</span>':''}</div>
     </div>
     <div class="card-body"><h3>${g.t}</h3><div class="sub">${g.s}</div><div class="fmt">${isFile?'Файл PowerPoint':'Онлайн-игра по ссылке'}</div></div>
     <div class="card-foot">${btn}</div>
