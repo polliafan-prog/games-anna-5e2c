@@ -124,7 +124,7 @@ footer .act{width:auto;padding-inline:22px}
       <p>Здесь собраны все игры из вашего заказа: онлайн-игры по ссылкам и игры в PowerPoint файлами.</p>
     </div>
     <div class="hero-side">
-      <div class="blob"><span id="cnt">20</span> игр</div>
+      <div class="blob"><span id="cnt">21</span> игр</div>
       <div class="facts">
         <span class="fact" id="cntOnline">8 ссылок</span>
         <span class="fact" id="cntFiles">9 файлов</span>
@@ -175,6 +175,7 @@ const ALL_FILES_FOLDER = '';                    // ссылка на папку 
 
 /* Ссылки на игры: вписать в link: '' */
 const ONLINE = [
+  {t:'Новогодний мир: ёлочка',  s:'Артикуляционная гимнастика',  img:'elochka', gift:true, link:'https://polliafan-prog.github.io/novogodnyaya-elochka/'},
   {t:'Тишкины именины',         s:'Звук Ш во фразах и связной речи', img:'tishka', isnew:true, link:'https://polliafan-prog.github.io/tishkini-iminini/'},
   {t:'Ночная планета слов',     s:'Слоговая структура, 4–6 тип',  img:'nochplaneta', isnew:true, link:'https://polliafan-prog.github.io/planeta-slov-4-6/'},
   {t:'Платон в замке',          s:'Звук Л: лексика и грамматика', img:'platon', isnew:true, link:'https://polliafan-prog.github.io/platon-v-zamke/'},
@@ -200,7 +201,7 @@ const FILES = [
 ];
 
 /* ====== дальше трогать не нужно ====== */
-const IMG = {"tishka": "tishka-1", "nochplaneta": "noch-planeta-1", "platon": "platon-1", "planet": "planet-play", "cave": "cave-play", "snow": "snow-cover", "lake": "lake-koster", "farm": "farm-play", "pegas": "pegas-play", "race": "race-play", "feya": "logos-feya-1", "memo": "logos-memo-1", "diag": "logos-diagnostika-map", "predlogi": "logos-predlogi-poster", "sad": "logos-sad-poster", "koncert": "logos-koncert-poster", "snegovik": "logos-snegovik-poster", "yeti": "yeti-2", "more": "logos-more-poster", "peshchera": "logos-peshchera-poster"};
+const IMG = {"elochka": "elochka-1", "tishka": "tishka-1", "nochplaneta": "noch-planeta-1", "platon": "platon-1", "planet": "planet-play", "cave": "cave-play", "snow": "snow-cover", "lake": "lake-koster", "farm": "farm-play", "pegas": "pegas-play", "race": "race-play", "feya": "logos-feya-1", "memo": "logos-memo-1", "diag": "logos-diagnostika-map", "predlogi": "logos-predlogi-poster", "sad": "logos-sad-poster", "koncert": "logos-koncert-poster", "snegovik": "logos-snegovik-poster", "yeti": "yeti-2", "more": "logos-more-poster", "peshchera": "logos-peshchera-poster"};
 function pl(n,a,b,c){const x=n%10,y=n%100;if(x===1&&y!==11)return a;if(x>=2&&x<=4&&(y<12||y>14))return b;return c}
 function card(g, isFile){
   let btn;
